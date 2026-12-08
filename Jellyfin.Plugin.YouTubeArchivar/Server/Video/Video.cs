@@ -26,7 +26,7 @@ namespace Jellyfin.Plugin.YouTubeArchivar.Server
         /// <param name="title">Video title.</param>
         /// <param name="description">Video description.</param>
         /// <param name="published">Video published date.</param>
-        /// <param name="vidThumbUrl">Video thuumb image URL.</param>
+        /// <param name="vidThumbUrl">Video thumbnail URL.</param>
         /// <param name="youtubeId">Video YouTube id.</param>
         public Video(
             Channel channel,

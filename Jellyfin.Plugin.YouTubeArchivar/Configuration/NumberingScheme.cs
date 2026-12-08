@@ -1,7 +1,7 @@
 namespace Jellyfin.Plugin.YouTubeArchivar.Configuration;
 
 /// <summary>
-/// The NumberingScheme.
+/// How episodes are numbered within a season.
 /// </summary>
 public enum NumberingScheme
 {
@@ -12,7 +12,7 @@ public enum NumberingScheme
     Default,
 
     /// <summary>
-    /// YYYYMMDD (e.g. 20250804 for August 4th, 2025).
+    /// By publication date as YYYYMMDD (20250804 for 2025-08-04).
     /// </summary>
     YYYYMMDD,
 

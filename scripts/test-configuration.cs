@@ -17,12 +17,12 @@ try
 {
     var configuration = Load(legacyPath);
     Require(configuration.CollectionTitle == "YouTube", "Collection title was lost.");
-    Require(configuration.MaxDescriptionLength == 300, "Overview length was lost.");
+    Require(configuration.MaxDescriptionLength == 300, "Description length was lost.");
     Require(configuration.EpisodeNumberingScheme == NumberingScheme.YYYYMMDD, "Numbering scheme was lost.");
 
     var json = JsonSerializer.SerializeToElement(configuration);
     Require(json.TryGetProperty("ServerUrl", out var url) && url.GetString() == "https://example.com/archive", "Saved server URL was lost.");
-    Require(json.TryGetProperty("ApiKey", out var key) && key.GetString() == "fixture", "Saved API key was lost.");
+    Require(json.TryGetProperty("ApiKey", out var key) && key.GetString() == "fixture", "Saved API token was lost.");
     Require(json.EnumerateObject().Count() == 5, "Configuration JSON exposed extra settings.");
 
     using (var output = File.Create(path))
@@ -32,7 +32,7 @@ try
 
     var saved = XDocument.Load(path).Root!;
     Require((string?)saved.Element("ServerUrl") == "https://example.com/archive", "Server URL was not saved under its new name.");
-    Require((string?)saved.Element("ApiKey") == "fixture", "API key was not saved under its new name.");
+    Require((string?)saved.Element("ApiKey") == "fixture", "API token was not saved under its new name.");
     Require(saved.Elements().Count() == 5, "Configuration XML wrote extra elements.");
     Require(JsonSerializer.SerializeToElement(Load(path)).ToString() == json.ToString(), "Reload changed the saved settings.");
 

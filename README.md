@@ -1,47 +1,71 @@
 # YouTube Archivar for Jellyfin
 
-Maintained by felixfoertsch. [Support and issue tracker](https://foerge.de/felixfoertsch/jellyfin-yt-archivar/issues).
+<img src="images/archivar.svg" width="64" height="64" alt="">
 
-This plugin is based on the [TubeArchivist Jellyfin plugin](https://github.com/tubearchivist/tubearchivist-jf-plugin) by DarkFighterLuke and contributors.
+YouTube Archivar for Jellyfin shows your YouTube Archivar library in Jellyfin: channels become shows, videos become episodes, and publication years become seasons. The plugin only reads metadata and artwork. It never changes watch history, playlists or anything on the server.
 
-## Metadata only
+## Requirements
 
-Archive channels become shows, videos become episodes, and publication years become seasons. Channel thumb, banner and tvart/backdrop and episode thumbnails load through authenticated backend requests. Episodes are numbered by publication date (YYYYMMDD) so each season stays in chronological order; numbering can be switched off.
+- Jellyfin 12.4 (the plugin targets ABI 12.4.0.0).
+- A YouTube Archivar server and an API token from its settings.
+- Jellyfin access to the server's media folder, which stores each video as `<channel_id>/<video_id>.mp4`. The plugin finds channels and videos by these folder and file names.
 
-There are no progress/watched or playlist synchronization tasks, event handlers, startup actions or controls. Legacy sync flags/usernames/intervals are ignored and cannot reactivate synchronization. The plugin does not change existing history, playlists, playlist order, subscriptions, retention or media. Watch progress lives in Jellyfin. No account linking is needed.
+## Install
 
-YouTube Archivar uses its own plugin GUID `60b0b958-e53f-443d-b4dc-43c950bc75de`, assembly and settings file. Configure the backend and select the YouTube Archivar providers after installation. Scope providers to the configured archive library and mount its media read-only using the channel/video filesystem layout. Configure the library as Shows and enable YouTube Archivar metadata and image providers. Disable competing providers if unwanted. Episode publication years determine the seasons.
+In Jellyfin, open Dashboard → Plugins → Repositories and add this repository URL:
 
-## Connection and safety
+`https://raw.githubusercontent.com/felixfoertsch/jellyfin-yt-archivar/jellyfin-catalog/manifest.json`
 
-Configure Collection Title to match the Jellyfin library display name, backend HTTP(S) base URL (including any prefix), your API token, maximum overview length and numbering scheme. HTTPS is recommended; HTTP exposes the token and metadata on the network. Legacy URLs without a scheme retain HTTP behavior. Keys are sent only in request headers to the exact backend origin/base path. Redirects and external images are rejected; no keys appear in image URLs. Clearing/changing the connection invalidates pending client results. Missing/pruned metadata returns no successful replacement; authentication, malformed data and server failures propagate instead of producing valid empty metadata.
+Install YouTube Archivar from the catalog and restart Jellyfin when it asks you to. If the download fails, retry later.
 
-Existing server URLs and API keys are loaded from saved settings after upgrading. Saving settings writes the new field names.
+## Configure
 
-The server API source review covered channel and video detail routes, artwork URLs and media authentication at revision `20e14a981330ed2d132347aa872684d89c22e74c`. Felix verifies catalog installation, metadata refresh, artwork, and preservation of watch history and playlists in Jellyfin.
+1. Add a Shows library over the server's media folder.
+2. Open Dashboard → Plugins → YouTube Archivar.
+3. Enter the library name exactly as Jellyfin shows it, the server URL and your API token, then save. The providers only act on items in this library.
+4. In the library settings, turn on the YouTube Archivar metadata and image providers for shows and episodes. Turn off other providers if you do not want their metadata.
+5. Refresh the library's metadata.
 
-## Build and private delivery
+The settings page also sets the maximum description length (500 characters by default) and the episode numbering. By default, episodes are numbered by publication date, for example 20250804 for a video published on 2025-08-04, so each season stays in chronological order. Without numbering, Jellyfin orders the episodes.
 
-Target: .NET 10 (`net10.0`), Jellyfin.Controller/Model 12.4.0, catalog ABI 12.4.0.0. CI installs pinned SDK 10.0.400. Existing build checks remain mandatory:
+Use an `https://` server URL. A URL without a scheme is treated as `http://`, which sends the API token and metadata unencrypted over the network.
+
+## Update
+
+Jellyfin offers new versions from the same repository URL; install them and restart Jellyfin. Saved settings carry over, including a server URL and API token that earlier releases saved under former names. Saving the settings page writes them under the current names.
+
+## Uninstall and rollback
+
+To uninstall, open Dashboard → Plugins → YouTube Archivar, choose Uninstall and restart Jellyfin.
+
+The catalog lists only the newest version. To be able to roll back, back up the plugin's folder and configuration and keep the previous release's `jellyfin-yt-archivar.zip` before you update. To roll back, stop Jellyfin and restore the previous plugin and configuration. Releases of the predecessor plugin from before it became metadata-only, such as v1.4.5, can synchronize watch progress and playlists; if you restore one of them, turn off its synchronization settings before you start Jellyfin. Then start Jellyfin again. Do not reset user history or playlists as part of a rollback.
+
+## Privacy and network connections
+
+The plugin connects only to the configured server URL. For items in the configured library, it reads channel and video details from `api/channel/<channel_id>/` and `api/video/<video_id>/`, and artwork from `media/thumb/`. Every request is a read-only GET that carries the API token in the `Authorization` header. The plugin sends nothing else from Jellyfin, such as watch history, to the server.
+
+The plugin refuses redirects, requests outside the configured server URL, and artwork from other hosts or unknown paths, so the API token never leaves the server URL and never appears in an image URL.
+
+Jellyfin stores the API token in plain text in the plugin's configuration file and returns it to the settings page, so Jellyfin administrators can read it.
+
+## Support
+
+Report problems in the [issue tracker](https://foerge.de/felixfoertsch/jellyfin-yt-archivar/issues).
+
+## Development
+
+The plugin targets .NET 10 (`net10.0`) and Jellyfin 12.4.0; CI uses the .NET SDK 10.0.400. Run these checks before you send a change:
 
 ```
 python3 scripts/test-release.py
 dotnet build YouTubeArchivar.sln -c Release
 dotnet run --file scripts/test-configuration.cs -c Release
-python3 scripts/release.py build "$EDGE_TAG" "$GITHUB_SHA" artifacts
-python3 scripts/release.py verify "$EDGE_TAG" "$GITHUB_SHA" artifacts
 ```
 
-Private main pushes publish immutable Gitea `vYYYY.MM.DD.N` edge releases through a separate publisher. ZIP assemblies retain four numeric version components `1.5.<run quotient>.<run remainder>` (base 65535). `build.json` records the exact source revision and SHA-256 of ZIP/catalog artifacts; Jellyfin catalog entries use the ZIP's required MD5 checksum. Existing YouTube Archivar version entries and published release assets are preserved.
+Each push to `main` runs `.gitea/workflows/release.yaml`, which runs these checks and builds a release with `scripts/release.py`. Each release is tagged `vYYYY.MM.DD.<run ID>`, with the build date and the workflow run ID. Jellyfin shows the plugin version `1.5.<q>.<r>`, derived from the run ID (`q` = run ID ÷ 65535, `r` = the remainder), because Jellyfin needs four numeric version parts.
 
-## Install from the public Jellyfin catalog
+## Licence and attribution
 
-Add this repository URL under Jellyfin Dashboard → Plugins → Repositories:
+Licensed under GPL-3.0; see [LICENSE](LICENSE).
 
-`https://raw.githubusercontent.com/felixfoertsch/jellyfin-yt-archivar/jellyfin-catalog/manifest.json`
-
-Install YouTube Archivar from the catalog and restart when Jellyfin requests it. Updates use the same URL. After publishing each private edge release, the Gitea workflow updates the generated catalog branch. The scheduled mirror copies the branch and release assets separately, without running GitHub Actions. The manifest or ZIP may be temporarily unavailable during replication; retry after the mirror finishes.
-
-Private Gitea releases retain `manifest.json` for existing consumers alongside `catalog.json`, `jellyfin-yt-archivar.zip` and `build.json`. Publication does not install, restart or change any consumer pin.
-
-Before an upgrade, securely back up the plugin directory/configuration and retain the prior immutable ZIP/catalog/version. To roll back, stop Jellyfin and restore that prior plugin/configuration, then restart. Older versions may contain synchronization: disable their sync settings before using them. Do not reset user history or playlists as a rollback step. Felix performs installation and restarts on his own server.
+YouTube Archivar for Jellyfin is derived from the [TubeArchivist Jellyfin plugin](https://github.com/tubearchivist/tubearchivist-jf-plugin) by DarkFighterLuke and contributors.

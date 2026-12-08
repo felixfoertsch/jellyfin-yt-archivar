@@ -14,7 +14,7 @@ namespace Jellyfin.Plugin.YouTubeArchivar.Configuration
         /// <summary>Gets or sets the archive library display name.</summary>
         public string CollectionTitle { get; set; } = string.Empty;
 
-        /// <summary>Gets or sets the backend base URL.</summary>
+        /// <summary>Gets or sets the server URL.</summary>
         public string ServerUrl
         {
             get => _serverUrl ?? string.Empty;
@@ -40,7 +40,7 @@ namespace Jellyfin.Plugin.YouTubeArchivar.Configuration
             set => _serverUrl ??= value;
         }
 
-        /// <summary>Gets or sets the legacy XML alias for the API key.</summary>
+        /// <summary>Gets or sets the legacy XML alias for the API token.</summary>
         [JsonIgnore]
         [XmlElement("TubeArchivistApiKey")]
         public string? LegacyApiKey
@@ -49,7 +49,7 @@ namespace Jellyfin.Plugin.YouTubeArchivar.Configuration
             set => _apiKey ??= value;
         }
 
-        /// <summary>Gets or sets the maximum overview length.</summary>
+        /// <summary>Gets or sets the maximum description length.</summary>
         public int MaxDescriptionLength { get; set; } = 500;
 
         /// <summary>Gets or sets the episode numbering scheme.</summary>

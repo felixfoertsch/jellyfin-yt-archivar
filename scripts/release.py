@@ -17,6 +17,7 @@ ASSET = 'jellyfin-yt-archivar.zip'
 REPO = 'felixfoertsch/jellyfin-yt-archivar'
 BASE = 'https://foerge.de/' + REPO
 PUBLIC = 'https://github.com/' + REPO
+TARGET_ABI = '12.4.0.0'
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -54,11 +55,12 @@ def build(tag, sha, directory):
 	with zipfile.ZipFile(directory / ASSET, 'w', zipfile.ZIP_DEFLATED) as archive:
 		archive.writestr(zipfile.ZipInfo('Jellyfin.Plugin.YouTubeArchivar.dll', (1980, 1, 1, 0, 0, 0)), dll)
 	plugin = json.loads(Path('manifest.json').read_text())[0]
-	entry = dict(targetAbi='12.4.0.0', version=version, sourceUrl=f'{BASE}/releases/download/{tag}/{ASSET}',
+	entry = dict(targetAbi=TARGET_ABI, version=version, sourceUrl=f'{BASE}/releases/download/{tag}/{ASSET}',
 		checksum=hashlib.md5((directory / ASSET).read_bytes()).hexdigest(),
 		timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00', 'Z'), changelog=f'Edge build {tag} ({sha})')
 	plugin.update(imageUrl=f'{BASE}/raw/commit/{sha}/images/logo.png', versions=[entry])
 	(directory / 'manifest.json').write_text(json.dumps([plugin], indent=2) + '\n')
+	# The public logo URL pins this commit, so it resolves only once the mirror holds the commit.
 	consumer = dict(plugin, imageUrl=f'https://raw.githubusercontent.com/{REPO}/{sha}/images/logo.png', versions=[dict(entry, sourceUrl=f'{PUBLIC}/releases/download/{tag}/{ASSET}')])
 	(directory / 'catalog.json').write_text(json.dumps([consumer], indent=2) + '\n')
 	metadata = dict(channel='edge', releaseTag=tag, sourceRevision=sha, pluginVersion=version,
@@ -86,7 +88,7 @@ def verify(directory, tag, sha):
 	if not (entry[0]['checksum'] == hashlib.md5((directory / ASSET).read_bytes()).hexdigest()):
 		raise ValueError("Release validation failed: entry[0]['checksum'] == hashlib.md5((directory / ASSET).read_bytes()).hexdigest()")
 	plugin = json.loads(Path('manifest.json').read_text())[0]
-	expected_entry = dict(targetAbi='12.4.0.0', version=version,
+	expected_entry = dict(targetAbi=TARGET_ABI, version=version,
 		sourceUrl=f'{BASE}/releases/download/{tag}/{ASSET}', checksum=hashlib.md5((directory / ASSET).read_bytes()).hexdigest(),
 		timestamp=entry[0]['timestamp'], changelog=f'Edge build {tag} ({sha})')
 	expected = dict(plugin, imageUrl=f'{BASE}/raw/commit/{sha}/images/logo.png', versions=[expected_entry])
@@ -140,7 +142,7 @@ def publish(directory, tag, sha):
 	else:
 		raise RuntimeError('Tag already exists; published identities are immutable')
 	release = json.loads(request('/releases', json.dumps(dict(tag_name=tag, target_commitish=sha,
-		name=tag, draft=True, prerelease=True, body=f'Experimental edge build of {sha}. No consumer installation.')).encode(), 'POST'))
+		name=tag, draft=True, prerelease=True, body=f'Build of {sha}.')).encode(), 'POST'))
 	for name in [ASSET, 'manifest.json', 'catalog.json', 'build.json']:
 		data = (directory / name).read_bytes()
 		boundary = 'jellyfin-edge-upload'

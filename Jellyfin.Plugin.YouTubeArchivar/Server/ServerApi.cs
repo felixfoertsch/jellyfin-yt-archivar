@@ -12,7 +12,7 @@ using Newtonsoft.Json.Linq;
 
 namespace Jellyfin.Plugin.YouTubeArchivar.Server
 {
-    /// <summary>Read-only client with a captured destination and credential.</summary>
+    /// <summary>Read-only client with a captured server URL and API token.</summary>
     public class ServerApi
     {
         private readonly HttpClient _client;
@@ -37,14 +37,14 @@ namespace Jellyfin.Plugin.YouTubeArchivar.Server
                 || (url.Scheme != "http" && url.Scheme != "https") || !string.IsNullOrEmpty(url.UserInfo)
                 || !string.IsNullOrEmpty(url.Query) || !string.IsNullOrEmpty(url.Fragment))
             {
-                throw new DataException("Configure an HTTP(S) backend URL without credentials, query or fragment.");
+                throw new DataException("Enter an HTTP(S) server URL without credentials, query or fragment.");
             }
 
             _base = url;
             _token = config.ApiKey;
             if (string.IsNullOrWhiteSpace(_token))
             {
-                throw new DataException("Configure a server API key.");
+                throw new DataException("Enter your API token.");
             }
         }
 
@@ -67,7 +67,7 @@ namespace Jellyfin.Plugin.YouTubeArchivar.Server
                 || !url.AbsolutePath.StartsWith(_base.AbsolutePath, StringComparison.Ordinal)
                 || !string.IsNullOrEmpty(url.UserInfo) || !string.IsNullOrEmpty(url.Query) || !string.IsNullOrEmpty(url.Fragment))
             {
-                throw new DataException("Refusing credentials outside the configured backend base.");
+                throw new DataException("Refusing credentials outside the configured server URL.");
             }
 
             EnsureCurrent();
@@ -87,7 +87,7 @@ namespace Jellyfin.Plugin.YouTubeArchivar.Server
             }
         }
 
-        /// <summary>Reads protected artwork within the backend base.</summary>
+        /// <summary>Reads protected artwork within the server URL.</summary>
         /// <param name="path">Relative or same-origin image URL.</param>
         /// <param name="cancellationToken">Cancellation token.</param>
         /// <returns>The authenticated response.</returns>
@@ -96,8 +96,8 @@ namespace Jellyfin.Plugin.YouTubeArchivar.Server
             return Send(new Uri(NormalizeImage(path)), cancellationToken);
         }
 
-        /// <summary>Validates and resolves only maintained backend thumbnail routes.</summary>
-        /// <param name="path">Backend artwork reference.</param>
+        /// <summary>Validates and resolves only maintained server thumbnail routes.</summary>
+        /// <param name="path">Server artwork reference.</param>
         /// <returns>The guarded absolute URL.</returns>
         public string NormalizeImage(string path)
         {

@@ -3,9 +3,9 @@
         "category": "Metadata",
         "guid": "60b0b958-e53f-443d-b4dc-43c950bc75de",
         "name": "YouTube Archivar",
-        "description": "YouTube Archivar is a plugin that automatically manages metadata for videos downloaded with YouTube Archivar.\n",
+        "description": "Shows the channels and videos of your YouTube Archivar server as shows and episodes in Jellyfin, with titles, descriptions, tags and artwork.",
         "owner": "felixfoertsch",
-        "overview": "Metadata for your YouTube Archivar library on Jellyfin",
+        "overview": "Metadata and artwork for your YouTube Archivar library",
         "imageUrl": "https://foerge.de/felixfoertsch/jellyfin-yt-archivar/raw/branch/main/images/logo.png",
         "versions": []
     }

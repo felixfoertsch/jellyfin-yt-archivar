@@ -15,45 +15,40 @@
                     <div>
                         <h1>YouTube Archivar</h1>
                     </div>
-                    <p>Metadata and authenticated artwork only. Watch history and playlists remain untouched. <a href="https://foerge.de/felixfoertsch/jellyfin-yt-archivar/issues">Fork support</a></p>
+                    <p>Adds metadata and artwork from your YouTube Archivar server. Watch history and playlists stay unchanged. <a href="https://foerge.de/felixfoertsch/jellyfin-yt-archivar/issues">Support</a></p>
                     <div class="inputContainer">
-                        <label class="inputLabel inputLabelUnfocused" for="CollectionTitle">Collection Title</label>
+                        <label class="inputLabel inputLabelUnfocused" for="CollectionTitle">Library name</label>
                         <input id="CollectionTitle" name="CollectionTitle" type="text" is="emby-input"
-                            placeholder="eg. YouTube" />
-                        <div class="fieldDescription">YouTube Archivar collection display name</div>
+                            placeholder="e.g. YouTube" />
+                        <div class="fieldDescription">Name of the Jellyfin library that holds your archive. The providers only act on this library.</div>
                     </div>
                     <div class="inputContainer">
-                        <label class="inputLabel inputLabelUnfocused" for="ServerUrl">YouTube Archivar URL</label>
+                        <label class="inputLabel inputLabelUnfocused" for="ServerUrl">Server URL</label>
                         <input id="ServerUrl" name="ServerUrl" type="text" is="emby-input"
-                            placeholder="http://..." />
-                        <div class="fieldDescription">YouTube Archivar URL</div>
+                            placeholder="https://archive.example.com" />
+                        <div class="fieldDescription">Base URL of your YouTube Archivar server, including any path prefix.</div>
                     </div>
                     <div class="inputContainer">
-                        <label class="inputLabel inputLabelUnfocused" for="ApiKey">YouTube Archivar API
-                            key</label>
+                        <label class="inputLabel inputLabelUnfocused" for="ApiKey">API token</label>
                         <input id="ApiKey" name="ApiKey" type="password" is="emby-input" />
-                        <div class="fieldDescription">YouTube Archivar API key</div>
+                        <div class="fieldDescription">Your API token from the YouTube Archivar settings.</div>
                     </div>
                     <div class="inputContainer">
-                        <label class="inputLabel inputLabelUnfocused" for="MaxDescriptionLength">Maximum overviews
-                            length</label>
+                        <label class="inputLabel inputLabelUnfocused" for="MaxDescriptionLength">Maximum description length</label>
                         <input id="MaxDescriptionLength" name="MaxDescriptionLength" type="number" is="emby-input"
                             min="0" />
-                        <div class="fieldDescription">This is the maximum length of the descriptions showed in series
-                            and episodes</div>
+                        <div class="fieldDescription">Longer channel and video descriptions are cut to this many characters.</div>
                     </div>
                     <div class="selectContainer">
-                        <label class="selectLabel" for="EpisodeNumberingScheme">Episode numbering scheme</label>
-                        <select is="emby-select" id="EpisodeNumberingScheme" name="EpisodeNumberingScheme" label="Description markup" class="emby-select-withcolor emby-select">
-                            <option value="YYYYMMDD">By publication date, YYYYMMDD (e.g. 20250804 for August 4th, 2025)</option>
-                            <option value="None">None</option>
+                        <label class="selectLabel" for="EpisodeNumberingScheme">Episode numbering</label>
+                        <select is="emby-select" id="EpisodeNumberingScheme" name="EpisodeNumberingScheme" class="emby-select-withcolor emby-select">
+                            <option value="YYYYMMDD">By publication date (20250804 for 2025-08-04)</option>
+                            <option value="None">No numbering</option>
                         </select>
                         <div class="selectArrowContainer">
                             <span class="selectArrow material-icons keyboard_arrow_down" aria-hidden="true"></span>
                         </div>
-                        <div class="fieldDescription">This is the numbering scheme for episodes in Jellyfin (IndexNumber).
-                            Numbering by publication date keeps each season in chronological order. None leaves the order to Jellyfin.
-                    </div>
+                        <div class="fieldDescription">Numbering by publication date keeps each season in chronological order. Without numbering, Jellyfin orders the episodes.</div>
                     </div>
                     <div>
                         <button is="emby-button" type="submit" class="raised button-submit block emby-button">

@@ -31,7 +31,7 @@ namespace Jellyfin.Plugin.YouTubeArchivar.Providers
         {
             if (Plugin.Instance == null)
             {
-                throw new DataException("Uninitialized plugin!");
+                throw new DataException("The plugin is not initialized.");
             }
             else
             {
@@ -106,7 +106,7 @@ namespace Jellyfin.Plugin.YouTubeArchivar.Providers
         {
             if (Plugin.Instance == null)
             {
-                throw new DataException("Uninitialized plugin!");
+                throw new DataException("The plugin is not initialized.");
             }
             else
             {

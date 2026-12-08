@@ -51,7 +51,7 @@ jobs:
       - run: python3 scripts/release.py build "$EDGE_TAG" "$GITHUB_SHA" artifacts
         env:
           EDGE_TAG: ${{ steps.identity.outputs.tag }}
-      # Gitea-compatible v4 fork, also used by belt, Vigil and memory.
+      # Gitea-compatible v4 fork.
       - uses: https://github.com/ChristopherHX/gitea-upload-artifact@81f940d004763f986ba3582c007fd842dd5cb0d7
         with:
           name: jellyfin-edge
