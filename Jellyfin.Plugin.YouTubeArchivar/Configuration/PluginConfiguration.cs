@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;
 using MediaBrowser.Model.Plugins;
@@ -52,6 +53,16 @@ namespace Jellyfin.Plugin.YouTubeArchivar.Configuration
         public int MaxDescriptionLength { get; set; } = 500;
 
         /// <summary>Gets or sets the episode numbering scheme.</summary>
-        public NumberingScheme EpisodeNumberingScheme { get; set; } = NumberingScheme.Default;
+        public NumberingScheme EpisodeNumberingScheme { get; set; } = NumberingScheme.YYYYMMDD;
+
+        /// <summary>Gets the episode number for a video published on the given date.</summary>
+        /// <param name="published">The publication date.</param>
+        /// <returns>The date as YYYYMMDD, or null when numbering is switched off.</returns>
+        public int? EpisodeNumber(DateTime published)
+        {
+            return EpisodeNumberingScheme == NumberingScheme.None
+                ? null
+                : (published.Year * 10000) + (published.Month * 100) + published.Day;
+        }
     }
 }

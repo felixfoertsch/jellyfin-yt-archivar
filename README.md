@@ -6,7 +6,7 @@ This plugin is based on the [TubeArchivist Jellyfin plugin](https://github.com/t
 
 ## Metadata only
 
-Archive channels become shows, videos become episodes, and publication years become seasons. Channel thumb, banner and tvart/backdrop and episode thumbnails load through authenticated backend requests. Default episode numbering or YYYYMMDD numbering remains configurable.
+Archive channels become shows, videos become episodes, and publication years become seasons. Channel thumb, banner and tvart/backdrop and episode thumbnails load through authenticated backend requests. Episodes are numbered by publication date (YYYYMMDD) so each season stays in chronological order; numbering can be switched off.
 
 There are no progress/watched or playlist synchronization tasks, event handlers, startup actions or controls. Legacy sync flags/usernames/intervals are ignored and cannot reactivate synchronization. The plugin does not change existing history, playlists, playlist order, subscriptions, retention or media. Watch progress lives in Jellyfin. No account linking is needed.
 

@@ -118,11 +118,7 @@ namespace Jellyfin.Plugin.YouTubeArchivar.Server
                 Overview = Utils.FormatDescription(Description),
                 SeasonName = Published.Year.ToString(CultureInfo.CurrentCulture),
                 ParentIndexNumber = Published.Year,
-                IndexNumber = Plugin.Instance?.Configuration?.EpisodeNumberingScheme switch
-                {
-                    NumberingScheme.YYYYMMDD => (Published.Year * 10000) + (Published.Month * 100) + Published.Day,
-                    _ => null
-                },
+                IndexNumber = (Plugin.Instance?.Configuration ?? new PluginConfiguration()).EpisodeNumber(Published),
                 SeriesName = Channel.Name,
                 ProductionYear = Published.Year,
                 PremiereDate = Published,

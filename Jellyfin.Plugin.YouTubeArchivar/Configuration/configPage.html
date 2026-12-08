@@ -45,14 +45,14 @@
                     <div class="selectContainer">
                         <label class="selectLabel" for="EpisodeNumberingScheme">Episode numbering scheme</label>
                         <select is="emby-select" id="EpisodeNumberingScheme" name="EpisodeNumberingScheme" label="Description markup" class="emby-select-withcolor emby-select">
-                            <option value="Default">Default (no specified numbering)</option>
-                            <option value="YYYYMMDD">YYYYMMDD (e.g. 20250804 for August 4th, 2025)</option>
+                            <option value="YYYYMMDD">By publication date, YYYYMMDD (e.g. 20250804 for August 4th, 2025)</option>
+                            <option value="None">None</option>
                         </select>
                         <div class="selectArrowContainer">
                             <span class="selectArrow material-icons keyboard_arrow_down" aria-hidden="true"></span>
                         </div>
                         <div class="fieldDescription">This is the numbering scheme for episodes in Jellyfin (IndexNumber).
-                            Default is the same as no numbering which allows Jellyfin to use the fallback numbering scheme.
+                            Numbering by publication date keeps each season in chronological order. None leaves the order to Jellyfin.
                     </div>
                     </div>
                     <div>
@@ -76,7 +76,8 @@
                         document.querySelector('#ServerUrl').value = config.ServerUrl;
                         document.querySelector('#ApiKey').value = config.ApiKey;
                         document.querySelector('#MaxDescriptionLength').value = config.MaxDescriptionLength;
-                        document.querySelector('#EpisodeNumberingScheme').value = config.EpisodeNumberingScheme;
+                        // A "Default" saved by earlier releases is numbered by publication date.
+                        document.querySelector('#EpisodeNumberingScheme').value = config.EpisodeNumberingScheme === 'None' ? 'None' : 'YYYYMMDD';
                         Dashboard.hideLoadingMsg();
                     });
                 });

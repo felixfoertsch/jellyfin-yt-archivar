@@ -43,6 +43,12 @@ try
     var cleared = Load(path);
     Require(cleared.ServerUrl == string.Empty && cleared.ApiKey == string.Empty, "Legacy values overrode cleared settings.");
 
+    var published = new DateTime(2026, 11, 16, 20, 18, 59, DateTimeKind.Utc);
+    Require(new PluginConfiguration().EpisodeNumber(published) == 20261116, "A new installation does not number by publication date.");
+    Require(configuration.EpisodeNumber(published) == 20261116, "YYYYMMDD does not number by publication date.");
+    Require(LoadScheme("Default").EpisodeNumber(published) == 20261116, "A saved Default does not number by publication date.");
+    Require(LoadScheme("None").EpisodeNumber(published) is null, "None still numbers episodes.");
+
     Console.WriteLine("Configuration migration checks passed");
 }
 finally
@@ -54,6 +60,12 @@ PluginConfiguration Load(string file)
 {
     using var input = File.OpenRead(file);
     return (PluginConfiguration)serializer.Deserialize(input)!;
+}
+
+PluginConfiguration LoadScheme(string scheme)
+{
+    new XDocument(new XElement("PluginConfiguration", new XElement("EpisodeNumberingScheme", scheme))).Save(path);
+    return Load(path);
 }
 
 static void Require(bool condition, string message)
