@@ -6,15 +6,15 @@
     "description": "YouTube Archivar is a plugin that automatically manages metadata for videos downloaded with YouTube Archivar.\n",
     "owner": "felixfoertsch",
     "overview": "Metadata for your YouTube Archivar library on Jellyfin",
-    "imageUrl": "https://raw.githubusercontent.com/felixfoertsch/jellyfin-yt-archivar/ed084b1bd8be9528f9bc323da4516c694e9dfb09/images/logo.png",
+    "imageUrl": "https://raw.githubusercontent.com/felixfoertsch/jellyfin-yt-archivar/bedfeb2bcc11cba6496d8e108f5db658a87c332a/images/logo.png",
     "versions": [
       {
         "targetAbi": "12.4.0.0",
-        "version": "1.5.0.2129",
-        "sourceUrl": "https://github.com/felixfoertsch/jellyfin-yt-archivar/releases/download/v2026.11.20.2129/jellyfin-yt-archivar.zip",
-        "checksum": "be63c704585880f827e5e7868d7cc168",
-        "timestamp": "2026-11-20T11:22:47.160346Z",
-        "changelog": "Edge build v2026.11.20.2129 (ed084b1bd8be9528f9bc323da4516c694e9dfb09)"
+        "version": "1.5.0.2601",
+        "sourceUrl": "https://github.com/felixfoertsch/jellyfin-yt-archivar/releases/download/v2026.12.08.2601/jellyfin-yt-archivar.zip",
+        "checksum": "3517a1c4d23fa20d40b7c704315fb7ae",
+        "timestamp": "2026-12-08T12:10:10.560874Z",
+        "changelog": "Edge build v2026.12.08.2601 (bedfeb2bcc11cba6496d8e108f5db658a87c332a)"
       }
     ]
   }
